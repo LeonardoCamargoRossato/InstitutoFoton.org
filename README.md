@@ -1,8 +1,10 @@
 # Instituto Foton
 
-Scientific and social portal dedicated to connecting people, knowledge, and opportunities through research, education, and quantum technologies.
+**Official website — Site oficial:** [institutofoton.org](https://institutofoton.org/)
 
-**Visit the website:** https://leonardocamargorossato.github.io/InstitutoFoton.org/
+**GitHub Pages — Development preview:** [leonardocamargorossato.github.io/InstitutoFoton.org](https://leonardocamargorossato.github.io/InstitutoFoton.org/)
+
+Scientific and social portal dedicated to connecting people, knowledge, and opportunities through research, education, and quantum technologies.
 
 Institutional information, contact details, and contribution options are available on the portal.
 
