@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto';
 
 const dist = resolve('dist');
 const inventory = JSON.parse(await readFile('scripts/data/asset-inventory.json', 'utf8'));
-if (inventory.count !== 34 || inventory.items.length !== 34)
-  throw Error('Inventário dos 34 pares ausente');
+if (inventory.count !== 35 || inventory.items.length !== 35)
+  throw Error('Inventário dos 35 pares ausente');
 const expected = new Set(inventory.items.flatMap((i) => [i.pngPath, i.webpPath]));
 // Hero oficial do Manifesto: WebP leve na renderização, PNG como original.
 const manifestoHeroMedia = new Map([
