@@ -164,10 +164,20 @@ test('quatro novas matérias têm fontes e não inventam fotos', async ({ page }
         'lancamento-lacq-pucrs-instituto-foton',
         'foton-mobi-quantum-festival-2026',
         'uniso-quantum-day-entrega-projeto-leonti',
+        'parceria-instituto-foton-gravatai-inovacao',
       ].includes(story.slug)
         ? 1
         : 0,
     );
+    if (story.slug === 'parceria-instituto-foton-gravatai-inovacao') {
+      const cover = card.locator('img');
+      await expect(cover).toHaveAttribute('src', /ParceriaFotonGravatai\.webp$/);
+      await cover.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => cover.evaluate((image: HTMLImageElement) => image.naturalWidth))
+        .toBe(1600);
+      expect(await cover.evaluate((image: HTMLImageElement) => image.naturalHeight)).toBe(900);
+    }
     await card.locator('a').click();
     await expect(page).toHaveURL(new RegExp('/noticias/' + story.slug + '$'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(story.title);

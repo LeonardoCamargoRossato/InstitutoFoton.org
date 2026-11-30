@@ -20,7 +20,7 @@ describe('notícias institucionais verificáveis', () => {
     expect(slugs.filter((slug) => slug.includes('cubotech'))).toHaveLength(1);
   });
 
-  it('não inventa fotografias e exige fontes públicas nas novas notícias', () => {
+  it('usa capas aprovadas e exige fontes públicas nas novas notícias', () => {
     for (const slug of newSlugs) {
       const item = publications.find((p) => p.slug === slug);
       expect(item).toBeDefined();
@@ -31,7 +31,7 @@ describe('notícias institucionais verificáveis', () => {
       } else if (slug === 'uniso-quantum-day-entrega-projeto-leonti') {
         expect(item?.main_image_path).toContain('ProjetoLeonti1.webp');
       } else {
-        expect(item?.main_image_path).toBeNull();
+        expect(item?.main_image_path).toContain('ParceriaFotonGravatai.webp');
       }
       expect(item?.source_url).toMatch(/^https:\/\//);
       expect(item?.source_name).toBeTruthy();

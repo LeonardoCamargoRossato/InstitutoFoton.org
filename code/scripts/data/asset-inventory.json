@@ -1,5 +1,5 @@
 {
-  "count": 34,
+  "count": 35,
   "scope": "Exportação de imagens públicas; buckets não integralmente auditados",
   "items": [
     {
@@ -511,6 +511,21 @@
       "webpPath": "assets/WebP/visitas-tecnicas/Visita20.webp",
       "originalBytes": 2397635,
       "webpBytes": 46772
+    },
+    {
+      "id": "parceria-foton-gravatai",
+      "category": "noticias",
+      "sourceType": "editorial-illustration",
+      "source": "Arte editorial gerada por IA, aprovada pelo responsável; não é fotografia documental nem reprodução oficial verificada dos logotipos.",
+      "originalFormat": "png",
+      "pngDerived": false,
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "pngPath": "assets/06 - Notícias/Reportagens/06-Parceria-Gravatai/PNG/ParceriaFotonGravatai.png",
+      "webpPath": "assets/06 - Notícias/Reportagens/06-Parceria-Gravatai/WebP/ParceriaFotonGravatai.webp",
+      "originalBytes": 1510223,
+      "webpBytes": 62572
     }
   ]
 }
