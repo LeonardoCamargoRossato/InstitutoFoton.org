@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { DEFAULT_LOCALE, type Locale } from './languageTypes';
 import { ENABLED_LANGUAGES } from './languageRegistry';
 import { enUS, esES, ptBR, zhCN, type TranslationCatalog } from './catalog';
@@ -13,9 +13,20 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+  const selectedLocale = useRef<Locale>(DEFAULT_LOCALE);
+
+  useEffect(() => {
+    const syncRouteChange = () => {
+      if (window.location.hash) return;
+      setLocaleState(selectedLocale.current);
+    };
+    window.addEventListener('popstate', syncRouteChange);
+    return () => window.removeEventListener('popstate', syncRouteChange);
+  }, []);
 
   const setLocale = (nextLocale: Locale) => {
     if (!ENABLED_LANGUAGES.some((language) => language.locale === nextLocale)) return;
+    selectedLocale.current = nextLocale;
     setLocaleState(nextLocale);
   };
 

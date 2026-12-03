@@ -37,7 +37,7 @@ test('armazenamento bloqueado não impede inicialização, troca de idioma e nav
   await expect(page).toHaveURL(/\/parceiros$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'es-ES');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await page.reload();
+  await page.goto('./parceiros');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
 });
 
