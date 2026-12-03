@@ -2,6 +2,9 @@ import { test, expect } from '@playwright/test';
 
 test('Spanish locale switches, persists, and serves translated pages', async ({ page }) => {
   await page.goto('./');
+  if (await page.getByRole('button', { name: 'Abrir menu' }).isVisible()) {
+    await page.getByRole('button', { name: 'Abrir menu' }).click();
+  }
   await page.locator('.language-control').click();
   await page.getByRole('button', { name: 'Español (España)' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es-ES');

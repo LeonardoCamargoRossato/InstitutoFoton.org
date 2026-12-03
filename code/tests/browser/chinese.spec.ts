@@ -4,6 +4,9 @@ test('compact picker enables Chinese and preserves the language across routes', 
   page,
 }) => {
   await page.goto('./');
+  if (await page.getByRole('button', { name: 'Abrir menu' }).isVisible()) {
+    await page.getByRole('button', { name: 'Abrir menu' }).click();
+  }
   await page.locator('.language-control').click();
   await expect(page.locator('.language-menu button')).toHaveCount(4);
   await page.getByRole('button', { name: '简体中文' }).click();

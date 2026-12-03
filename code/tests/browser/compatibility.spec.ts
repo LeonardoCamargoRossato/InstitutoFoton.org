@@ -112,6 +112,8 @@ test('falha de importação dinâmica apresenta Error Boundary com tentativa e i
 }) => {
   await page.route(/\/assets\/[^/]*Publications[^/]*\.js(?:\?.*)?$/, (route) => route.abort());
   await page.goto('./');
+  const mobileMenu = page.getByRole('button', { name: 'Abrir menu' });
+  if (await mobileMenu.isVisible()) await mobileMenu.click();
   const newsMenu = page
     .getByRole('navigation', { name: 'Navegação principal' })
     .locator('details.nav-dropdown')
