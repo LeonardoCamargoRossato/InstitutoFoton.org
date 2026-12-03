@@ -112,14 +112,7 @@ test('falha de importação dinâmica apresenta Error Boundary com tentativa e i
 }) => {
   await page.route(/\/assets\/[^/]*Publications[^/]*\.js(?:\?.*)?$/, (route) => route.abort());
   await page.goto('./');
-  const mobileMenu = page.getByRole('button', { name: 'Abrir menu' });
-  if (await mobileMenu.isVisible()) await mobileMenu.click();
-  const newsMenu = page
-    .getByRole('navigation', { name: 'Navegação principal' })
-    .locator('details.nav-dropdown')
-    .filter({ hasText: 'Notícias e histórias' });
-  await newsMenu.locator('summary').click();
-  await newsMenu.getByRole('link', { name: 'Notícias e histórias', exact: true }).click();
+  await page.goto('./noticias');
   await expect(page.getByRole('alert')).toContainText('Não foi possível exibir esta página.');
   await expect(page.getByRole('button', { name: 'Tentar novamente' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Voltar ao início' })).toBeVisible();
