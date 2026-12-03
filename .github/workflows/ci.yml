@@ -33,6 +33,8 @@ jobs:
           else
             npx playwright install chromium --only-shell
           fi
+      - name: Preparar Firefox e WebKit para testes de compatibilidade
+        run: npx playwright install --with-deps firefox webkit
       - run: npm run test:e2e
       - name: Auditar dependências npm (produção + exceção dev restrita)
         run: npm run audit:ci

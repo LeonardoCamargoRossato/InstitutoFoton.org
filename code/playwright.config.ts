@@ -17,5 +17,17 @@ export default defineConfig({
     url: `http://127.0.0.1:4173${process.env.VITE_BASE_PATH || '/'}`,
     reuseExistingServer: !process.env.CI,
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'firefox',
+      testMatch: '**/compatibility.spec.ts',
+      use: { ...devices['Desktop Firefox'] },
+    },
+    {
+      name: 'webkit',
+      testMatch: '**/compatibility.spec.ts',
+      use: { ...devices['Desktop Safari'] },
+    },
+  ],
 });

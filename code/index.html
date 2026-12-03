@@ -23,7 +23,16 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="startup-fallback" aria-labelledby="startup-title">
+        <p class="startup-fallback__brand">Instituto Foton</p>
+        <h1 id="startup-title">Estamos preparando o portal</h1>
+        <p>Se o conteúdo não aparecer, <a href="%BASE_URL%">tente carregar novamente</a>.</p>
+        <noscript>
+          <p>Ative o JavaScript no navegador para acessar o portal do Instituto Foton.</p>
+        </noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
