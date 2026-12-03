@@ -89,7 +89,7 @@ test('fallback sem JavaScript informa como prosseguir', async ({ browser }) => {
   await expect(page.getByText(/Ative o JavaScript no navegador/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'tente carregar novamente' })).toHaveAttribute(
     'href',
-    /InstitutoFoton\.org/,
+    process.env.VITE_BASE_PATH || '/',
   );
   await context.close();
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_LOCALE, LOCALE_STORAGE_KEY } from '../src/i18n/languageTypes';
+import { DEFAULT_LOCALE } from '../src/i18n/languageTypes';
 import { ENABLED_LANGUAGES, LANGUAGES, isLocale } from '../src/i18n/languageRegistry';
 import { enUS, esES, ptBR, zhCN } from '../src/i18n/catalog';
 import { localizedCopy } from '../src/i18n/localizedCopy';
@@ -52,10 +52,10 @@ describe('Foton internationalization foundation', () => {
     expect(result.items.every((item) => item.category === '研究')).toBe(true);
   });
 
-  it('validates locale values and persistence contract', () => {
+  it('validates locale values and uses Portuguese as the default', () => {
+    expect(DEFAULT_LOCALE).toBe('pt-BR');
     expect(isLocale(DEFAULT_LOCALE)).toBe(true);
     expect(isLocale('xx-XX')).toBe(false);
-    expect(LOCALE_STORAGE_KEY).toBe('foton.locale');
   });
 
   it('contains the canonical PT-BR and English shell copy', () => {
