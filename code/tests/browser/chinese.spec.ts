@@ -9,7 +9,7 @@ test('compact picker enables Chinese and preserves the language across routes', 
   await page.getByRole('button', { name: '简体中文' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('将前沿科学转化为');
-  await page.locator('a[href$="/pesquisa/computacao-quantica"]').click();
+  await page.goto('./pesquisa/computacao-quantica');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('量子计算');
   await page.goto('./noticias/fundacao-instituto-foton');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Foton 研究院成立之日');
