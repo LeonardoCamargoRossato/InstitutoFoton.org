@@ -52,6 +52,10 @@ test('HTML antigo e versão atualizada mostram atualização voluntária sem rec
     }),
   );
   let reloads = 0;
+  let versionRequests = 0;
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname.endsWith('/version.json')) versionRequests += 1;
+  });
   page.on('framenavigated', (frame) => {
     if (frame === page.mainFrame()) reloads += 1;
   });
@@ -60,6 +64,7 @@ test('HTML antigo e versão atualizada mostram atualização voluntária sem rec
   await expect(page.getByRole('status', { name: 'Atualização disponível' })).toBeVisible();
   const navigationsAfterInitialLoad = reloads;
   await page.waitForTimeout(1200);
+  expect(versionRequests).toBe(1);
   expect(reloads).toBe(navigationsAfterInitialLoad);
   await expect(page).toHaveURL(/pesquisa\?fonte=teste#areas-de-pesquisa$/);
   await page.getByRole('button', { name: 'Agora não' }).click();
@@ -93,6 +98,13 @@ test('fallback sem JavaScript informa como prosseguir', async ({ browser }) => {
     process.env.VITE_BASE_PATH || '/',
   );
   await context.close();
+});
+
+test('JavaScript principal indisponível mantém o fallback HTML visível', async ({ page }) => {
+  await page.route('**/*.js', (route) => route.abort());
+  await page.goto('./');
+  await expect(page.getByRole('heading', { name: 'Estamos preparando o portal' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'tente carregar novamente' })).toBeVisible();
 });
 
 test('falha de importação dinâmica apresenta Error Boundary com tentativa e início', async ({
