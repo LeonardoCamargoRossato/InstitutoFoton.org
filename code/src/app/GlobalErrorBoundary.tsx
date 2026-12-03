@@ -11,10 +11,6 @@ export class GlobalErrorBoundary extends Component<Props, State> {
     return { failed: true };
   }
 
-  private retry = () => {
-    this.setState({ failed: false });
-  };
-
   render() {
     if (this.state.failed) {
       return (
@@ -27,7 +23,7 @@ export class GlobalErrorBoundary extends Component<Props, State> {
               início.
             </p>
             <div className="global-error__actions">
-              <button type="button" onClick={this.retry}>
+              <button type="button" onClick={() => window.location.reload()}>
                 Tentar novamente
               </button>
               <a href={import.meta.env.BASE_URL}>Voltar ao início</a>
