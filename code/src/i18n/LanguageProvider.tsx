@@ -1,4 +1,12 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { DEFAULT_LOCALE, type Locale } from './languageTypes';
 import { ENABLED_LANGUAGES } from './languageRegistry';
 import { enUS, esES, ptBR, zhCN, type TranslationCatalog } from './catalog';
