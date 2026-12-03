@@ -33,7 +33,8 @@ test('armazenamento bloqueado não impede inicialização, troca de idioma e nav
   await page.locator('.language-control').click();
   await page.getByRole('button', { name: 'Español (España)' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es-ES');
-  await page.goto('./pesquisa');
+  await page.getByRole('navigation').locator('a[href$="/parceiros"]').click();
+  await expect(page).toHaveURL(/\/parceiros$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'es-ES');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await page.reload();
