@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-test('armazenamento bloqueado não impede inicialização, troca de idioma e navegação', async ({ page }) => {
+test('armazenamento bloqueado não impede inicialização, troca de idioma e navegação', async ({
+  page,
+}) => {
   await page.addInitScript(() => {
     for (const key of ['localStorage', 'sessionStorage'] as const) {
       Object.defineProperty(window, key, {
@@ -38,9 +40,15 @@ test('armazenamento bloqueado não impede inicialização, troca de idioma e nav
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
 });
 
-test('HTML antigo e versão atualizada mostram atualização voluntária sem recarregar', async ({ page }) => {
+test('HTML antigo e versão atualizada mostram atualização voluntária sem recarregar', async ({
+  page,
+}) => {
   await page.route('**/version.json', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ version: 'new-version' }) }),
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ version: 'new-version' }),
+    }),
   );
   let reloads = 0;
   page.on('framenavigated', (frame) => {
@@ -79,11 +87,16 @@ test('fallback sem JavaScript informa como prosseguir', async ({ browser }) => {
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Estamos preparando o portal' })).toBeVisible();
   await expect(page.getByText(/Ative o JavaScript no navegador/)).toBeVisible();
-  await expect(page.getByRole('link', { name: 'tente carregar novamente' })).toHaveAttribute('href', /InstitutoFoton\.org/);
+  await expect(page.getByRole('link', { name: 'tente carregar novamente' })).toHaveAttribute(
+    'href',
+    /InstitutoFoton\.org/,
+  );
   await context.close();
 });
 
-test('falha de importação dinâmica apresenta Error Boundary com tentativa e início', async ({ page }) => {
+test('falha de importação dinâmica apresenta Error Boundary com tentativa e início', async ({
+  page,
+}) => {
   await page.route(/\/assets\/[^/]*Publications[^/]*\.js(?:\?.*)?$/, (route) => route.abort());
   await page.goto('./');
   const newsMenu = page

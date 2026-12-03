@@ -17,8 +17,15 @@ function checkForUpdate(): Promise<boolean> {
         const payload: unknown = await response.json();
         if (!payload || typeof payload !== 'object' || !('version' in payload)) return false;
         const latest = (payload as { version?: unknown }).version;
-        const embedded = document.querySelector<HTMLMetaElement>('meta[name="foton-version"]')?.content;
-        return typeof latest === 'string' && latest.length > 0 && Boolean(embedded) && embedded !== latest;
+        const embedded = document.querySelector<HTMLMetaElement>(
+          'meta[name="foton-version"]',
+        )?.content;
+        return (
+          typeof latest === 'string' &&
+          latest.length > 0 &&
+          Boolean(embedded) &&
+          embedded !== latest
+        );
       } catch {
         return false;
       } finally {
@@ -51,7 +58,11 @@ export function VersionUpdateNotice() {
         <button type="button" onClick={() => window.location.reload()}>
           Atualizar agora
         </button>
-        <button type="button" className="version-update__dismiss" onClick={() => setAvailable(false)}>
+        <button
+          type="button"
+          className="version-update__dismiss"
+          onClick={() => setAvailable(false)}
+        >
           Agora não
         </button>
       </div>

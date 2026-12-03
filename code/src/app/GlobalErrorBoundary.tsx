@@ -23,7 +23,8 @@ export class GlobalErrorBoundary extends Component<Props, State> {
             <p className="global-error__eyebrow">Instituto Foton</p>
             <h1 id="global-error-title">Não foi possível exibir esta página.</h1>
             <p>
-              O portal encontrou uma falha ao carregar o conteúdo. Tente novamente ou volte ao início.
+              O portal encontrou uma falha ao carregar o conteúdo. Tente novamente ou volte ao
+              início.
             </p>
             <div className="global-error__actions">
               <button type="button" onClick={this.retry}>
