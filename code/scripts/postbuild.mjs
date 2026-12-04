@@ -82,4 +82,22 @@ async function removePlaceholders(dir) {
     else if (entry.name === '.gitkeep') await rm(full);
   }
 }
+
+// Publish an inventory of every eager and lazy JavaScript/CSS bundle for post-deploy smoke checks.
+async function collectRuntimeAssets(dir = 'dist/assets', prefix = 'assets') {
+  const files = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = dir + '/' + entry.name;
+    const relative = prefix + '/' + entry.name;
+    if (entry.isDirectory()) files.push(...(await collectRuntimeAssets(full, relative)));
+    else if (entry.isFile() && /\\.(?:m?js|css)$/i.test(entry.name)) files.push(relative);
+  }
+  return files;
+}
+const runtimeAssets = (await collectRuntimeAssets()).sort();
+if (!runtimeAssets.some((path) => path.endsWith('.js')) || !runtimeAssets.some((path) => path.endsWith('.css'))) {
+  throw new Error('O build não gerou os módulos JavaScript e CSS esperados.');
+}
+await writeFile('dist/runtime-assets.json', JSON.stringify({ files: runtimeAssets }));
+
 await removePlaceholders('dist/assets');
