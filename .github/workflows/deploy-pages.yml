@@ -32,6 +32,12 @@ jobs:
       - run: npm run format:check
       - run: npm run check
       - run: npm run assets:verify
+      - name: Build com sourcemaps temporários para diagnóstico
+        run: npm run build
+        env:
+          VITE_DIAGNOSTIC_SOURCEMAPS: 'true'
+      - name: Remover sourcemaps antes da publicação
+        run: node scripts/strip-public-sourcemaps.mjs
       - run: npm run artifact:check
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -359,6 +359,7 @@ const rootFiles = new Set([
   '404.html',
   'index.html',
   'robots.txt',
+  'runtime-assets.json',
   'sitemap.xml',
   'version.json',
 ]);
@@ -466,6 +467,21 @@ async function walk(dir, prefix = '') {
   }
 }
 await walk(dist);
+const runtimeManifest = JSON.parse(await readFile(join(dist, 'runtime-assets.json'), 'utf8'));
+if (!Array.isArray(runtimeManifest.files) || runtimeManifest.files.length === 0) {
+  throw new Error('Manifesto de assets de runtime ausente ou vazio');
+}
+const actualRuntimeAssets = [...seen]
+  .filter((path) => path.startsWith('assets/') && /\.(?:m?js|css)$/i.test(path))
+  .sort();
+const listedRuntimeAssets = [...runtimeManifest.files].sort();
+if (
+  new Set(listedRuntimeAssets).size !== listedRuntimeAssets.length ||
+  listedRuntimeAssets.some((path) => !/^assets\/[A-Za-z0-9._/-]+$/.test(path)) ||
+  JSON.stringify(listedRuntimeAssets) !== JSON.stringify(actualRuntimeAssets)
+) {
+  throw new Error('Manifesto não cobre exatamente todos os bundles JavaScript/CSS publicados');
+}
 for (const a of expected) {
   if (!seen.has(a)) violations.push('missing asset ' + a);
 }

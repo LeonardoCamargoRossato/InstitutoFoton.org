@@ -63,6 +63,50 @@ try {
     }
   }
 
+  const runtimeManifestResponse = await page.request.get(
+    new URL('runtime-assets.json', siteUrl).href,
+  );
+  if (!runtimeManifestResponse.ok()) {
+    throw new Error(`runtime-assets.json: HTTP ${runtimeManifestResponse.status()}.`);
+  }
+  const runtimeManifest = await runtimeManifestResponse.json();
+  if (!Array.isArray(runtimeManifest.files) || runtimeManifest.files.length === 0) {
+    throw new Error('Manifesto de JavaScript/CSS ausente ou vazio.');
+  }
+  const runtimeFiles = [...new Set(runtimeManifest.files)];
+  if (runtimeFiles.length !== runtimeManifest.files.length) {
+    throw new Error('Manifesto contém bundles duplicados.');
+  }
+  await Promise.all(
+    runtimeFiles.map(async (path) => {
+      if (!/^assets\/[A-Za-z0-9._/-]+$/.test(path)) {
+        throw new Error(`Caminho inseguro no manifesto: ${path}`);
+      }
+      const url = new URL(path, siteUrl);
+      if (url.origin !== siteUrl.origin || !url.pathname.startsWith(siteUrl.pathname)) {
+        throw new Error(`Bundle fora do caminho publicado: ${url.href}`);
+      }
+      const response = await page.request.get(url.href);
+      const contentType = response.headers()['content-type'] || '';
+      const isJavaScript = /\.(?:m?js)$/i.test(path);
+      const hasExpectedType = isJavaScript
+        ? /(?:java|ecma)script/i.test(contentType)
+        : /text\/css/i.test(contentType);
+      if (!response.ok() || !hasExpectedType) {
+        throw new Error(
+          `Bundle indisponível ou MIME inválido: ${path} HTTP ${response.status()} ${contentType}`,
+        );
+      }
+      return path;
+    }),
+  );
+  if (
+    !runtimeFiles.some((path) => path.endsWith('.js')) ||
+    !runtimeFiles.some((path) => path.endsWith('.css'))
+  ) {
+    throw new Error('Manifesto não contém JavaScript e CSS.');
+  }
+
   const versionResponse = await versionResponsePromise;
   if (!versionResponse.ok()) {
     throw new Error(`version.json: HTTP ${versionResponse.status()}.`);
@@ -73,8 +117,12 @@ try {
   }
 
   await page.waitForTimeout(500);
-  if (pageErrors.length) throw new Error(`Erros críticos de JavaScript: ${pageErrors.join(' | ')}`);
-  if (consoleErrors.length) throw new Error(`Erros no console: ${consoleErrors.join(' | ')}`);
+  if (pageErrors.length) {
+    throw new Error(`Erros críticos de JavaScript: ${pageErrors.join(' | ')}`);
+  }
+  if (consoleErrors.length) {
+    throw new Error(`Erros no console: ${consoleErrors.join(' | ')}`);
+  }
   console.log('Smoke test do GitHub Pages aprovado: HTML, assets, versão e renderização.');
 } finally {
   await browser.close();
