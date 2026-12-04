@@ -12,8 +12,12 @@ async function walk(dir) {
   }
 }
 await walk(root);
-if (maps.length === 0) throw new Error('Nenhum sourcemap diagnóstico foi gerado para arquivamento.');
-for (const path of maps) await rm(path);
+if (maps.length === 0) {
+  throw new Error('Nenhum sourcemap diagnóstico foi gerado para remoção.');
+}
+for (const path of maps) {
+  await rm(path);
+}
 
 const assets = [];
 async function collect(dir) {
@@ -30,4 +34,6 @@ for (const path of assets) {
     throw new Error('Referência pública a sourcemap encontrada em ' + path);
   }
 }
-console.log(`Removidos ${maps.length} sourcemaps do artefato público; referências públicas ausentes.`);
+console.log(
+  `Removidos ${maps.length} sourcemaps do artefato público; referências públicas ausentes.`,
+);
