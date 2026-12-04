@@ -18,7 +18,7 @@ test('Spanish locale switches, persists across SPA routes, and serves translated
 
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-  await page.locator('.language-control').click();
-  await page.getByRole('button', { name: 'Português (Brasil)' }).click();
+  await page.locator('.language-selector .language-control').click();
+  await page.locator('.language-menu button[lang="pt-BR"]').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
 });
