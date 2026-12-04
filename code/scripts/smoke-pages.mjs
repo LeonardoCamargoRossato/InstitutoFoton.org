@@ -1,17 +1,11 @@
 import { chromium } from '@playwright/test';
 
 const requestedUrl = process.argv[2];
-if (!requestedUrl) {
-  throw new Error('Informe a URL publicada do GitHub Pages.');
-}
+if (!requestedUrl) throw new Error('Informe a URL publicada do GitHub Pages.');
 
 const siteUrl = new URL(requestedUrl);
-if (siteUrl.protocol !== 'https:') {
-  throw new Error('O smoke test aceita somente uma URL HTTPS.');
-}
-if (!siteUrl.pathname.endsWith('/')) {
-  siteUrl.pathname += '/';
-}
+if (siteUrl.protocol !== 'https:') throw new Error('O smoke test aceita somente uma URL HTTPS.');
+if (!siteUrl.pathname.endsWith('/')) siteUrl.pathname += '/';
 
 const browser = await chromium.launch({ headless: true });
 try {
@@ -37,9 +31,7 @@ try {
     { timeout: 8000 },
   );
   const response = await page.goto(siteUrl.href, { waitUntil: 'domcontentloaded' });
-  if (response?.status() !== 200) {
-    throw new Error(`Página inicial: HTTP ${response?.status()}.`);
-  }
+  if (response?.status() !== 200) throw new Error(`Página inicial: HTTP ${response?.status()}.`);
 
   await page.getByRole('heading', { level: 1 }).waitFor({ timeout: 10000 });
   if (await page.locator('#root .startup-fallback').count()) {
@@ -59,15 +51,9 @@ try {
     .map(([tag]) => tag.match(/\bhref=["']([^"']+)["']/i)?.[1])
     .filter(Boolean);
 
-  if (!version) {
-    throw new Error('A versão não está incorporada ao HTML publicado.');
-  }
-  if (!modulePath) {
-    throw new Error('O HTML não referencia o módulo JavaScript principal.');
-  }
-  if (stylesheets.length === 0) {
-    throw new Error('O HTML não referencia uma folha de estilos.');
-  }
+  if (!version) throw new Error('A versão não está incorporada ao HTML publicado.');
+  if (!modulePath) throw new Error('O HTML não referencia o módulo JavaScript principal.');
+  if (stylesheets.length === 0) throw new Error('O HTML não referencia uma folha de estilos.');
 
   const expectedResources = [
     { url: new URL(modulePath, siteUrl).href, type: 'script' },
@@ -137,12 +123,8 @@ try {
   }
 
   await page.waitForTimeout(500);
-  if (pageErrors.length) {
-    throw new Error(`Erros críticos de JavaScript: ${pageErrors.join(' | ')}`);
-  }
-  if (consoleErrors.length) {
-    throw new Error(`Erros no console: ${consoleErrors.join(' | ')}`);
-  }
+  if (pageErrors.length) throw new Error(`Erros críticos de JavaScript: ${pageErrors.join(' | ')}`);
+  if (consoleErrors.length) throw new Error(`Erros no console: ${consoleErrors.join(' | ')}`);
   console.log('Smoke test do GitHub Pages aprovado: HTML, assets, versão e renderização.');
 } finally {
   await browser.close();
