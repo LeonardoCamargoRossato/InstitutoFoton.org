@@ -90,7 +90,7 @@ async function collectRuntimeAssets(dir = 'dist/assets', prefix = 'assets') {
     const full = dir + '/' + entry.name;
     const relative = prefix + '/' + entry.name;
     if (entry.isDirectory()) files.push(...(await collectRuntimeAssets(full, relative)));
-    else if (entry.isFile() && /\\.(?:m?js|css)$/i.test(entry.name)) files.push(relative);
+    else if (entry.isFile() && /\.(?:m?js|css)$/i.test(entry.name)) files.push(relative);
   }
   return files;
 }
