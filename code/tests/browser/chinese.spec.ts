@@ -10,11 +10,11 @@ test('compact picker enables Chinese and preserves the language across SPA route
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('将前沿科学转化为');
 
-  await page.locator('footer a[href="/pesquisa"]').click();
-  await page.locator('a[href="/pesquisa/computacao-quantica"]').click();
+  await page.locator('footer a[href$="/pesquisa"]').click();
+  await page.locator('a[href$="/pesquisa/computacao-quantica"]').click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('量子计算');
-  await page.locator('footer a[href="/noticias"]').click();
-  await page.locator('a[href="/noticias/fundacao-instituto-foton"]').click();
+  await page.locator('footer a[href$="/noticias"]').click();
+  await page.locator('a[href$="/noticias/fundacao-instituto-foton"]').click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Foton 研究院成立之日');
 
   await page.reload();

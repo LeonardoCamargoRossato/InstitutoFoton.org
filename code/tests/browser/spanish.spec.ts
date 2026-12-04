@@ -9,11 +9,11 @@ test('Spanish locale switches, persists across SPA routes, and serves translated
   await expect(page.locator('html')).toHaveAttribute('lang', 'es-ES');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Transformar la ciencia');
 
-  await page.locator('footer a[href="/pesquisa"]').click();
-  await page.locator('a[href="/pesquisa/computacao-quantica"]').click();
+  await page.locator('footer a[href$="/pesquisa"]').click();
+  await page.locator('a[href$="/pesquisa/computacao-quantica"]').click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Computación cuántica');
-  await page.locator('footer a[href="/noticias"]').click();
-  await page.locator('a[href="/noticias/fundacao-instituto-foton"]').click();
+  await page.locator('footer a[href$="/noticias"]').click();
+  await page.locator('a[href$="/noticias/fundacao-instituto-foton"]').click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('El día en que nació');
 
   await page.reload();
