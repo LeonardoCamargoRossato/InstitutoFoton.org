@@ -77,7 +77,7 @@ try {
   }
   const runtimeResults = await Promise.all(
     runtimeFiles.map(async (path) => {
-      if (!/^assets\\/[A-Za-z0-9._/-]+$/.test(path)) {
+      if (!/^assets\/[A-Za-z0-9._/-]+$/.test(path)) {
         throw new Error(`Caminho inseguro no manifesto: ${path}`);
       }
       const url = new URL(path, siteUrl);
@@ -86,10 +86,10 @@ try {
       }
       const response = await page.request.get(url.href);
       const contentType = response.headers()['content-type'] || '';
-      const isJavaScript = /\\.(?:m?js)$/i.test(path);
+      const isJavaScript = /\.(?:m?js)$/i.test(path);
       const hasExpectedType = isJavaScript
         ? /(?:java|ecma)script/i.test(contentType)
-        : /text\\/css/i.test(contentType);
+        : /text\/css/i.test(contentType);
       if (!response.ok() || !hasExpectedType) {
         throw new Error(`Bundle indisponível ou MIME inválido: ${path} HTTP ${response.status()} ${contentType}`);
       }
