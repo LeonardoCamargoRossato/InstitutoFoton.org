@@ -75,7 +75,7 @@ try {
   if (runtimeFiles.length !== runtimeManifest.files.length) {
     throw new Error('Manifesto contém bundles duplicados.');
   }
-  const runtimeResults = await Promise.all(
+  await Promise.all(
     runtimeFiles.map(async (path) => {
       if (!/^assets\/[A-Za-z0-9._/-]+$/.test(path)) {
         throw new Error(`Caminho inseguro no manifesto: ${path}`);
