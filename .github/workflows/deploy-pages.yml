@@ -32,6 +32,19 @@ jobs:
       - run: npm run format:check
       - run: npm run check
       - run: npm run assets:verify
+      - name: Build com sourcemaps temporários para diagnóstico
+        run: npm run build
+        env:
+          VITE_DIAGNOSTIC_SOURCEMAPS: 'true'
+      - name: Arquivar sourcemaps de diagnóstico fora do site público
+        uses: actions/upload-artifact@v4
+        with:
+          name: vite-sourcemaps-${{ github.sha }}
+          path: code/dist/assets/**/*.map
+          if-no-files-found: error
+          retention-days: 14
+      - name: Remover sourcemaps antes da publicação
+        run: node scripts/strip-public-sourcemaps.mjs
       - run: npm run artifact:check
       - uses: actions/upload-pages-artifact@v3
         with:
