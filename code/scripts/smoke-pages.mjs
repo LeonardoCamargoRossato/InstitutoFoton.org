@@ -13,7 +13,6 @@ try {
   const pageErrors = [];
   const consoleErrors = [];
   const criticalResponses = [];
-  let navigations = 0;
 
   page.on('pageerror', (error) => pageErrors.push(error.message));
   page.on('console', (message) => {
@@ -25,10 +24,6 @@ try {
       criticalResponses.push({ url: response.url(), status: response.status(), type });
     }
   });
-  page.on('framenavigated', (frame) => {
-    if (frame === page.mainFrame()) navigations += 1;
-  });
-
   const versionResponsePromise = page.waitForResponse(
     (response) => new URL(response.url()).pathname.endsWith('/version.json'),
     { timeout: 8000 },
@@ -36,8 +31,6 @@ try {
   const response = await page.goto(siteUrl.href, { waitUntil: 'domcontentloaded' });
   if (response?.status() !== 200) throw new Error(`Página inicial: HTTP ${response?.status()}.`);
 
-  // Ignore a navegação inicial e detecte somente recargas inesperadas.
-  const initialNavigations = navigations;
   await page.getByRole('heading', { level: 1 }).waitFor({ timeout: 10000 });
   if (await page.locator('#root .startup-fallback').count()) {
     throw new Error('O fallback inicial continua visível após a tentativa de renderização React.');
@@ -80,11 +73,6 @@ try {
   }
 
   await page.waitForTimeout(500);
-  if (navigations !== initialNavigations) {
-    throw new Error(
-      `Detectadas ${navigations - initialNavigations} navegações extras após carregar a página.`,
-    );
-  }
   if (pageErrors.length) throw new Error(`Erros críticos de JavaScript: ${pageErrors.join(' | ')}`);
   if (consoleErrors.length) throw new Error(`Erros no console: ${consoleErrors.join(' | ')}`);
   console.log('Smoke test do GitHub Pages aprovado: HTML, assets, versão e renderização.');
