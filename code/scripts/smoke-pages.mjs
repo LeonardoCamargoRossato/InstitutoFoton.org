@@ -63,7 +63,9 @@ try {
     }
   }
 
-  const runtimeManifestResponse = await page.request.get(new URL('runtime-assets.json', siteUrl).href);
+  const runtimeManifestResponse = await page.request.get(
+    new URL('runtime-assets.json', siteUrl).href,
+  );
   if (!runtimeManifestResponse.ok()) {
     throw new Error(`runtime-assets.json: HTTP ${runtimeManifestResponse.status()}.`);
   }
