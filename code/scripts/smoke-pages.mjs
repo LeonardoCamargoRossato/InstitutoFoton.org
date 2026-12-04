@@ -22,7 +22,9 @@ try {
 
   page.on('pageerror', (error) => pageErrors.push(error.message));
   page.on('console', (message) => {
-    if (message.type() === 'error') consoleErrors.push(message.text());
+    if (message.type() === 'error') {
+      consoleErrors.push(message.text());
+    }
   });
   page.on('response', (response) => {
     const type = response.request().resourceType();
@@ -41,14 +43,18 @@ try {
 
   await page.getByRole('heading', { level: 1 }).waitFor({ timeout: 10000 });
   if (await page.locator('#root .startup-fallback').count()) {
-    throw new Error('O fallback inicial continua visível após a tentativa de renderização React.');
+    throw new Error(
+      'O fallback inicial continua visível após a tentativa de renderização React.',
+    );
   }
 
   const html = await page.content();
   const version = html.match(
     /<meta[^>]+name=["']foton-version["'][^>]+content=["']([^"']+)["']/i,
   )?.[1];
-  const modulePath = html.match(/<script[^>]+type=["']module["'][^>]+src=["']([^"']+)["']/i)?.[1];
+  const modulePath = html.match(
+    /<script[^>]+type=["']module["'][^>]+src=["']([^"']+)["']/i,
+  )?.[1];
   const stylesheets = [...html.matchAll(/<link\b(?=[^>]*\brel=["']stylesheet["'])[^>]*>/gi)]
     .map(([tag]) => tag.match(/\bhref=["']([^"']+)["']/i)?.[1])
     .filter(Boolean);
@@ -77,7 +83,9 @@ try {
     }
   }
 
-  const runtimeManifestResponse = await page.request.get(new URL('runtime-assets.json', siteUrl).href);
+  const runtimeManifestResponse = await page.request.get(
+    new URL('runtime-assets.json', siteUrl).href,
+  );
   if (!runtimeManifestResponse.ok()) {
     throw new Error(`runtime-assets.json: HTTP ${runtimeManifestResponse.status()}.`);
   }
