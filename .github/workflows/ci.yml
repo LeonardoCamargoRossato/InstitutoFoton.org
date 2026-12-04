@@ -28,11 +28,11 @@ jobs:
       - name: Preparar Chromium para testes
         run: |
           browser="$(command -v google-chrome || command -v chromium || true)"
-          if [ -n "$browser" ]; then
-            echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$browser" >> "$GITHUB_ENV"
-          else
+          if [ -z "$browser" ]; then
             npx playwright install chromium --only-shell
           fi
+      - name: Preparar Firefox e WebKit para testes de compatibilidade
+        run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:e2e
       - name: Auditar dependências npm (produção + exceção dev restrita)
         run: npm run audit:ci

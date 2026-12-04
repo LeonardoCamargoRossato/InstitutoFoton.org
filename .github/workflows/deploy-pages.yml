@@ -41,6 +41,8 @@ jobs:
           else
             npx playwright install chromium --only-shell
           fi
+      - name: Preparar Firefox e WebKit para testes de compatibilidade
+        run: npx playwright install --with-deps firefox webkit
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()
@@ -59,6 +61,7 @@ jobs:
       run:
         working-directory: code
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -68,3 +71,12 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Preparar Chromium para smoke test pós-deploy
+        run: npx playwright install --with-deps chromium --only-shell
+      - name: Verificar GitHub Pages publicado
+        run: npm run smoke:pages -- "${{ steps.deployment.outputs.page_url }}"

@@ -71,7 +71,7 @@ test('Visualizador: percentual livre, fullscreen real, reduzir, Escape e X', asy
   await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(false);
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'Expandir para tela cheia' }).click();
-  await page.keyboard.press('Escape');
+  await dialog.getByRole('button', { name: 'Reduzir para visualização intermediária' }).click();
   await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(false);
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'Expandir para tela cheia' }).click();

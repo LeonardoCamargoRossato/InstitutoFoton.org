@@ -9,4 +9,3 @@ export type LanguageDefinition = {
 };
 
 export const DEFAULT_LOCALE: Locale = 'pt-BR';
-export const LOCALE_STORAGE_KEY = 'foton.locale';
