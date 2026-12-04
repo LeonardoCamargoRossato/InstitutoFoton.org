@@ -36,7 +36,7 @@ try {
   const response = await page.goto(siteUrl.href, { waitUntil: 'domcontentloaded' });
   if (response?.status() !== 200) throw new Error(`Página inicial: HTTP ${response?.status()}.`);
 
-  // A navegação inicial é esperada; validar somente navegações adicionais.
+  // Ignore a navegação inicial e detecte somente recargas inesperadas.
   const initialNavigations = navigations;
   await page.getByRole('heading', { level: 1 }).waitFor({ timeout: 10000 });
   if (await page.locator('#root .startup-fallback').count()) {
@@ -81,7 +81,9 @@ try {
 
   await page.waitForTimeout(500);
   if (navigations !== initialNavigations) {
-    throw new Error(`Detectadas ${navigations - initialNavigations} navegações extras após carregar a página.`);
+    throw new Error(
+      `Detectadas ${navigations - initialNavigations} navegações extras após carregar a página.`,
+    );
   }
   if (pageErrors.length) throw new Error(`Erros críticos de JavaScript: ${pageErrors.join(' | ')}`);
   if (consoleErrors.length) throw new Error(`Erros no console: ${consoleErrors.join(' | ')}`);
