@@ -91,13 +91,17 @@ try {
         ? /(?:java|ecma)script/i.test(contentType)
         : /text\/css/i.test(contentType);
       if (!response.ok() || !hasExpectedType) {
-        throw new Error(`Bundle indisponível ou MIME inválido: ${path} HTTP ${response.status()} ${contentType}`);
+        throw new Error(
+          `Bundle indisponível ou MIME inválido: ${path} HTTP ${response.status()} ${contentType}`,
+        );
       }
       return path;
     }),
   );
-  if (!runtimeFiles.some((path) => path.endsWith('.js')) ||
-      !runtimeFiles.some((path) => path.endsWith('.css'))) {
+  if (
+    !runtimeFiles.some((path) => path.endsWith('.js')) ||
+    !runtimeFiles.some((path) => path.endsWith('.css'))
+  ) {
     throw new Error('Manifesto não contém JavaScript e CSS.');
   }
 
