@@ -11,6 +11,9 @@ jobs:
     defaults:
       run:
         working-directory: code
+    env:
+      VITE_BASE_PATH: /InstitutoFoton.org/
+      VITE_SITE_ORIGIN: https://leonardocamargorossato.github.io
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

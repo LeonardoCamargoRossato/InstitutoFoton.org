@@ -37,10 +37,12 @@ describe('Separação documental de Safety & Security', () => {
     expect(existsSync(resolve(root, 'documentation/security/README.md'))).toBe(true);
   });
 
-  it('não reduz verificações de segurança ou deploy', () => {
-    for (const workflow of ['ci.yml', 'deploy-pages.yml']) {
-      const source = read('.github/workflows/' + workflow);
-      const auditTask = 'npm run audit:ci';
+  it('mantém verificações de segurança, E2E no CI e smoke test no deploy', () => {
+    const ci = read('.github/workflows/ci.yml');
+    const deploy = read('.github/workflows/deploy-pages.yml');
+    const auditTask = 'npm run audit:ci';
+
+    for (const workflow of [ci, deploy]) {
       for (const task of [
         auditTask,
         'npm run scan:secrets',
@@ -49,11 +51,15 @@ describe('Separação documental de Safety & Security', () => {
         'npm run check',
         'npm run assets:verify',
         'npm run artifact:check',
-        'npm run test:e2e',
       ]) {
-        expect(source, workflow + ' deve executar ' + task).toContain(task);
+        expect(workflow).toContain(task);
       }
     }
+
+    expect(ci).toContain('VITE_BASE_PATH: /InstitutoFoton.org/');
+    expect(ci).toContain('npm run test:e2e');
+    expect(deploy).toContain('npm run smoke:pages');
+    expect(deploy).toContain('actions/upload-pages-artifact@v3');
 
     // A exceção de desenvolvimento não pode eliminar a auditoria de produção.
     const audit = read('code/scripts/audit-dependencies.mjs');

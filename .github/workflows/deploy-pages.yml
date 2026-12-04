@@ -33,24 +33,6 @@ jobs:
       - run: npm run check
       - run: npm run assets:verify
       - run: npm run artifact:check
-      - name: Preparar Chromium para testes
-        run: |
-          browser="$(command -v google-chrome || command -v chromium || true)"
-          if [ -n "$browser" ]; then
-            echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$browser" >> "$GITHUB_ENV"
-          else
-            npx playwright install chromium --only-shell
-          fi
-      - name: Preparar Firefox e WebKit para testes de compatibilidade
-        run: npx playwright install --with-deps firefox webkit
-      - run: npm run test:e2e
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: pages-browser-results
-          path: code/test-results/
-          retention-days: 1
-          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v3
         with:
           path: code/dist
