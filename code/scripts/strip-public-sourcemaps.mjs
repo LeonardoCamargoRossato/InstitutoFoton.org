@@ -6,7 +6,9 @@ async function walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const full = dir + '/' + entry.name;
     if (entry.isDirectory()) await walk(full);
-    else if (entry.isFile() && entry.name.endsWith('.map')) maps.push(full);
+    else if (entry.isFile() && entry.name.endsWith('.map')) {
+      maps.push(full);
+    }
   }
 }
 await walk(root);
