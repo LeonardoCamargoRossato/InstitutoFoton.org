@@ -1,0 +1,44 @@
+{
+  "asset_id": "app-icon",
+  "app": "Instituto Foton",
+  "purpose": "Browser favicon and mobile home-screen shortcut",
+  "source": "code/public/assets/PNG/branding/Favicon.png",
+  "origin": "Existing repository identity; preserved and resized",
+  "approval": "Implementation and publication requested by owner; visual acceptance pending",
+  "access": "public",
+  "consumers": [
+    "code/index.html",
+    "code/public/App.webmanifest"
+  ],
+  "derivatives": [
+    {
+      "path": "code/public/assets/branding/app-icon/Icon32V1.png",
+      "sha256": "e90b03c80af4c6cadbf229aece966f1628fd8568726640fc436a73cc91215392"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/Icon48V1.png",
+      "sha256": "5a851b0df142205c25561e24e4cca115bb13e88b96d3efbd53ec18a637ab93d4"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/Icon180V1.png",
+      "sha256": "0853bba2d6566b23b89ffcc306258b6c03d286f78c4e2701c5162f38589fa522"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/Icon192V1.png",
+      "sha256": "b129fa2989e27c816732a369792ab7d1aa9681345e703e3f2453fe6eb84a28c1"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/Icon512V1.png",
+      "sha256": "5a26a215ca2b48e4ac818e6ffd287900e325db36919307d23e482524ac5989ac"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/IconMaskable512V1.png",
+      "sha256": "192de391dccaf94c81b539c9e3646e46c5e01963c41787b7d0d3660f0d7d2447"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/FaviconV1.ico",
+      "sha256": "11770b8adbbf066cb3d618264a95e15d2b1f3485e74859b5444cd2c78bbc71ed"
+    }
+  ],
+  "transformation": "Original F mark contained with preserved aspect ratio; maskable mark within central 280px box on 512px canvas, wholly inside Android safe circle."
+}

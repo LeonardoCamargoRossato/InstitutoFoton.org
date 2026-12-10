@@ -1,0 +1,30 @@
+{
+  "name": "Instituto Foton",
+  "short_name": "Instituto Foton",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#072c7b",
+  "theme_color": "#072c7b",
+  "icons": [
+    {
+      "src": "assets/branding/app-icon/Icon192V1.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/branding/app-icon/Icon512V1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/branding/app-icon/IconMaskable512V1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
